@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100738-BCDB-oeis-a378258-hanna-square-root-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider formal power series $A,B\\in\\mathbb{Q}[[x]]$ satisfying\n$$\nA(x)=B(x)+5A(x)^2,\\qquad B\\bigl(A(x)-A(x)^2\\bigr)=x,\n$$\nwith $A(0)=0$ and $[x]A(x)=1$. Show that such a series $A$ exists and that, for every such $A$ and every integer $n\\ge 1$, the coefficient $a(n)=[x^n]A(x)$ is an integer and satisfies Hanna’s conjecture\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad n=2^k\\text{ for some integer }k\\ge 0.\n$$",
+          "title": "Hanna’s parity conjecture for OEIS A378258",
+          "value": "The conjecture identifies every odd coefficient of a series defined by formal composition through the powers of two among its indices."
+        },
+        "zh": {
+          "statement": "设形式幂级数 $A,B\\in\\mathbb{Q}[[x]]$ 满足\n$$\nA(x)=B(x)+5A(x)^2,\\qquad B\\bigl(A(x)-A(x)^2\\bigr)=x,\n$$\n其中 $A(0)=0$ 且 $[x]A(x)=1$。证明这样的级数 $A$ 存在，并且对每个这样的 $A$ 和每个整数 $n\\ge 1$，系数 $a(n)=[x^n]A(x)$ 为整数，且满足 Hanna 的猜想\n$$\na(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad n=2^k\\text{，其中 }k\\text{ 为某个非负整数。}\n$$",
+          "title": "Hanna 关于 OEIS A378258 的奇偶性猜想",
+          "value": "该猜想用下标是否为 $2$ 的幂，精确刻画由形式复合方程定义的级数在哪些次数具有奇数系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A378258. First item in COMMENTS, “Conjecture: a(n) is odd iff n is a power of 2.” The entry name and FORMULA (1) give the equations. OFFSET and the first line of EXAMPLE give the starting degree and the coefficient of degree one.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna stated the parity conjecture in OEIS A378258. The fixed TrureTuring theorem HannaA378258SquareRootParity.result proves the equivalence at every positive index together with existence of the normalized series and integrality of its coefficients.",
+        "revision": "cf6d11779d4f8d2d8cc1bc39f626f67a34bb3506",
+        "sha256": "e7a2adedf0b95d11a0c4a51379132205bd3bca2e632ac6df8dac7d16bd78fc84"
+      },
+      "state": "preparing",
+      "target_digest": "85ebf2bbde2e4ebd1b282bff93a85953ecd9bc0512dd4b976183aaede2eac1dc"
+    }
+  }
 }
