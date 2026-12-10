@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Formal series permit degree zero. The generating series A is required to vanish there.",
+      "clause": "rational-series",
+      "conclusion": "Once A is admissible, its positive-degree coefficients alone enter the parity claim.",
+      "definitions": "PowerSeries ℚ represents ordinary formal power series with rational coefficients.",
+      "dependencies": "Mathlib supplies PowerSeries ℚ, its coefficient maps, and formal substitution.",
+      "hypotheses": "A satisfies both coefficient normalizations and has one B witnessing both equations.",
+      "nonvacuity": "The first conjunct of the target requires an actual admissible A with its auxiliary series.",
+      "quantifiers": "The predicate existentially binds a rational series B for each proposed rational series A.",
+      "scope_and_credit": "The rational setting specifies the formalization of the generating series in Hanna’s entry name and FORMULA (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The multiplier 5 applies to A squared in the first equation. The subtracted square has multiplier 1.",
+      "clause": "defining-equations",
+      "conclusion": "The defining equalities are A = B + 5A² and B composed with A minus A² equals the indeterminate X.",
+      "definitions": "The first equation uses the power series ring. The second substitutes A minus A squared into B.",
+      "dependencies": "The Lean argument order for PowerSeries.subst places the inner series first and the outer series second.",
+      "hypotheses": "The zero constant coefficient of A makes the inner series A minus A squared have zero constant coefficient.",
+      "nonvacuity": "Both equalities occur in the witness predicate used by the explicit existence obligation.",
+      "quantifiers": "The same existentially bound B must satisfy both equations for each admissible A.",
+      "scope_and_credit": "Both equalities appear in Hanna’s entry name and FORMULA (1), HTML lines 131 and 247.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero fixes the input normalization. Degree one has coefficient 1 and enters the oddness equivalence.",
+      "clause": "normalization",
+      "conclusion": "These conjuncts fix the normalization shown by the source expansion and are used in the existence and universal claims.",
+      "definitions": "The formal value at zero is the constant coefficient. The notation [x] picks out the coefficient of degree one.",
+      "dependencies": "The identification uses Mathlib constantCoeff and coeff 1 together with the ordinary generating-series convention.",
+      "hypotheses": "The admissibility predicate requires constant coefficient zero and degree-one coefficient equal to one.",
+      "nonvacuity": "The target requires a series satisfying both normalizations along with both source equations.",
+      "quantifiers": "The zero and linear coefficient conditions apply to every A tested by the defining predicate.",
+      "scope_and_credit": "OFFSET gives 1,2 with first index 1. FORMULA gives a sum from degree one and EXAMPLE begins with x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the inner series vanishes, so each coefficient in the composition is determined by a finite sum.",
+      "clause": "formal-composition",
+      "conclusion": "The composition equation is an equality of formal series with right-hand side X.",
+      "definitions": "The square is multiplication of A by itself. Formal composition uses A minus that square as the inner series.",
+      "dependencies": "The power series constant-coefficient map respects subtraction and multiplication, so the zero inner coefficient follows directly.",
+      "hypotheses": "The stated zero constant coefficient of A implies the zero constant coefficient of A minus A squared.",
+      "nonvacuity": "A witness for the existence conjunct satisfies the constant-coefficient condition that makes composition defined.",
+      "quantifiers": "For every admissible A, its zero constant term makes substitution meaningful for the witnessing series B.",
+      "scope_and_credit": "The frozen assumptions specify the meaning of the composition and square in Hanna’s first defining formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Existence is unconditional in n and supplies one whole series with all its coefficients.",
+      "clause": "existence",
+      "conclusion": "There is a normalized generating series to which the universal coefficient assertion applies.",
+      "definitions": "A witness is a rational formal series satisfying the full normalized generating-function predicate.",
+      "dependencies": "The fixed TrureTuring result supplies the existence witness. This witness must satisfy the entire defining predicate in the target text.",
+      "hypotheses": "The existence obligation requires both normalizations and both equations, with a single auxiliary witness.",
+      "nonvacuity": "The existential conjunct prevents the universal parity assertion from holding solely through an empty admissible class.",
+      "quantifiers": "The first conjunct asserts existence of an A, and predicate expansion requires a corresponding B.",
+      "scope_and_credit": "The frozen formulation makes existence explicit for the generating function presented in Hanna’s entry. The fixed result covers this formal obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index is 1 as specified by OFFSET. Degree zero lies outside the coefficient obligation.",
+      "clause": "universal-positive-degree",
+      "conclusion": "The coefficient obligation is imposed separately for every admissible series and positive degree.",
+      "definitions": "The positive integers in the manuscript correspond to the naturals n satisfying 1 ≤ n in Lean.",
+      "dependencies": "The range correspondence uses the ordinary indexing of PowerSeries.coeff by natural degrees.",
+      "hypotheses": "Admissibility is required for A, and the range condition 1 ≤ n is required for the coefficient index.",
+      "nonvacuity": "The existence conjunct supplies an admissible A. The source starts at n = 1, which is an admissible index.",
+      "quantifiers": "The quantifiers cover every admissible A and every positive degree, with no upper bound.",
+      "scope_and_credit": "The first COMMENTS item applies to the sequence indices, and FORMULA and OFFSET fix their lower endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the integer representative is 1. At any larger degree the representative may have either sign or be zero.",
+      "clause": "integer-coefficient",
+      "conclusion": "An integer m equals the required coefficient after casting to ℚ, and the parity conclusion uses this same m.",
+      "definitions": "The coefficient a(n) is coeff n A, and the Lean equality compares it with the rational image of m.",
+      "dependencies": "Injectivity of the integer-to-rational cast identifies the representative uniquely if it exists.",
+      "hypotheses": "The series starts with rational coefficients. The only antecedents here are admissibility and positive degree.",
+      "nonvacuity": "The rational equality forces the integer witness to represent the actual coefficient, so the witness cannot be chosen for parity alone.",
+      "quantifiers": "For every admissible A and each positive n, an integer m representing that coefficient is required.",
+      "scope_and_credit": "OEIS presents an integer sequence. The frozen rational-series formulation makes coefficient integrality an explicit obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent k = 0 gives n = 1 and the coefficient 1 is odd. Negative coefficients still have integer parity.",
+      "clause": "dyadic-parity",
+      "conclusion": "Oddness implies that n is a power of two, and a power-of-two index implies oddness of the coefficient.",
+      "definitions": "Odd m is integer oddness. Exponents k in ℕ are exactly the nonnegative integer exponents in the manuscript.",
+      "dependencies": "Mathlib Odd and natural-number exponentiation express the two sides. The proof citation targets the full equivalence.",
+      "hypotheses": "The parity is imposed on the integer witness whose rational cast equals the coefficient at this same index n.",
+      "nonvacuity": "An admissible series exists and the normalization makes the first claimed instance a genuine odd coefficient.",
+      "quantifiers": "At each positive degree of every admissible A, the exponent k is existentially quantified on the right side of the equivalence.",
+      "scope_and_credit": "Hanna posed this equivalence in the first COMMENTS item. The second and third items concern separate properties of the sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "20c2e83f6ae21ec31ae5f2197dadd7fa4af260893e7c04465cf7b951437b0a76",
+  "repository": "lean4human/L4H-20261210-100738-BCDB-oeis-a378258-hanna-square-root-parity",
+  "reviewer_operation": "site-review-oN1az8sqinGL3rQWFabYn8b3ckmuXVqMZXYW3iJQlng",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first COMMENTS item of the fixed OEIS entry states the exact parity equivalence. The entry name and FORMULA (1) give both generating-function equations. OFFSET, the formal-series sum and EXAMPLE give the first index and normalization. The frozen manuscript states existence explicitly and treats integrality as an obligation in the rational-series model. The Lean proposition covers existence, both equations in the source order of composition, every admissible A, every positive degree, an integer representative of each coefficient, and both directions of the equivalence. COMMENTS items 2 and 3 separately concern residues modulo six and the first negative term.",
+  "source_digest": "e7a2adedf0b95d11a0c4a51379132205bd3bca2e632ac6df8dac7d16bd78fc84",
+  "target_id": "proposition"
+}

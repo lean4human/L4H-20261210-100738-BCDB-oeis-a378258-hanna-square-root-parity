@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider formal power series $A,B\\in\\mathbb{Q}[[x]]$ satisfying",
+      "id": "rational-series",
+      "lean_fragment": "def hannaA378258IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    ∃ B : PowerSeries ℚ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=B(x)+5A(x)^2,\\qquad B\\bigl(A(x)-A(x)^2\\bigr)=x,\n$$",
+      "id": "defining-equations",
+      "lean_fragment": "A = B + 5 * A ^ 2 ∧ PowerSeries.subst (A - A ^ 2) B = X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $A(0)=0$ and $[x]A(x)=1$. Show that such a series $A$ exists",
+      "id": "normalization",
+      "lean_fragment": "constantCoeff A = 0 ∧ coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The expression $B(A(x)-A(x)^2)$ is formal composition, defined because $A(x)-A(x)^2$ has zero constant coefficient. The power $A(x)^2$ uses power-series multiplication.",
+      "id": "formal-composition",
+      "lean_fragment": "constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    ∃ B : PowerSeries ℚ, A = B + 5 * A ^ 2 ∧ PowerSeries.subst (A - A ^ 2) B = X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$[x]A(x)=1$. Show that such a series $A$ exists",
+      "id": "existence",
+      "lean_fragment": "(∃ A, hannaA378258IsGF A) ∧\n    ∀ A, hannaA378258IsGF A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such $A$ and every integer $n\\ge 1$",
+      "id": "universal-positive-degree",
+      "lean_fragment": "∀ A, hannaA378258IsGF A → ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the coefficient $a(n)=[x^n]A(x)$ is an integer",
+      "id": "integer-coefficient",
+      "lean_fragment": "∃ m : ℤ, coeff n A = (m : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad n=2^k\\text{ for some integer }k\\ge 0.\n$$",
+      "id": "dyadic-parity",
+      "lean_fragment": "(Odd m ↔ ∃ k : ℕ, n = 2 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf6d11779d4f8d2d8cc1bc39f626f67a34bb3506",
+  "reading": {
+    "en": {
+      "contribution": "The formalization specifies the normalized rational series and requires existence, an integer coefficient at every positive degree of every admissible series, and both directions of Hanna’s parity equivalence.",
+      "credit": "Paul D. Hanna is credited for the conjecture in OEIS A378258. The AUTHOR line dates the entry to December 3, 2024. The existing Lean proof is credited to the fixed TrureTuring declaration HannaA378258SquareRootParity.result.",
+      "motivation": "Hanna asks for a characterization of all indices with odd coefficients in a series defined by two formal generating-function equations.",
+      "statement": "Consider formal power series $A,B\\in\\mathbb{Q}[[x]]$ satisfying\n$$\nA(x)=B(x)+5A(x)^2,\\qquad B\\bigl(A(x)-A(x)^2\\bigr)=x,\n$$\nwith $A(0)=0$ and $[x]A(x)=1$. Show that such a series $A$ exists and that, for every such $A$ and every integer $n\\ge 1$, the coefficient $a(n)=[x^n]A(x)$ is an integer and satisfies Hanna’s conjecture\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad n=2^k\\text{ for some integer }k\\ge 0.\n$$",
+      "title": "Hanna’s parity conjecture for OEIS A378258"
+    },
+    "zh": {
+      "contribution": "形式化明确有理系数级数的归一化条件，要求这样的级数存在，并对每个这样的级数、每个正下标证明系数为整数以及奇偶性等价的两个方向。",
+      "credit": "猜想归于 OEIS A378258 的 Paul D. Hanna。条目 AUTHOR 栏署期为 2024 年 12 月 3 日。已有的 Lean 证明归于 TrureTuring 固定声明 HannaA378258SquareRootParity.result。",
+      "motivation": "Hanna 试图刻画由两个形式生成函数方程定义的数列在何种下标取奇数值。",
+      "statement": "设形式幂级数 $A,B\\in\\mathbb{Q}[[x]]$ 满足\n$$\nA(x)=B(x)+5A(x)^2,\\qquad B\\bigl(A(x)-A(x)^2\\bigr)=x,\n$$\n其中 $A(0)=0$ 且 $[x]A(x)=1$。证明这样的级数 $A$ 存在，并且对每个这样的 $A$ 和每个整数 $n\\ge 1$，系数 $a(n)=[x^n]A(x)$ 为整数，且满足 Hanna 的猜想\n$$\na(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad n=2^k\\text{，其中 }k\\text{ 为某个非负整数。}\n$$",
+      "title": "Hanna 关于 OEIS A378258 的奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100738-BCDB-oeis-a378258-hanna-square-root-parity",
+  "review_scope": {
+    "boundary_cases": "The degree-zero coefficient normalizes A and makes the inner series composable. The exponent zero gives the first index n = 1, whose coefficient is 1.",
+    "correspondence": {
+      "conclusion": "The target requires an admissible series to exist and an integer coefficient witness at every positive degree of every admissible series, with oddness equivalent to being at a power-of-two index.",
+      "correspondence": "The same composition order and ring operations occur in the frozen formulas and Lean. The index and exponent bounds translate to n : ℕ with 1 ≤ n and k : ℕ, and the integer witness represents the coefficient by a rational cast.",
+      "definitions": "The frozen text identifies a(n) as the coefficient of x to degree n. The Lean target models A and B as rational formal series and defines admissibility by their normalized generating-function equations.",
+      "hypotheses": "The sum starts at degree 1 and the example starts with x. The target imposes constant coefficient zero and degree-one coefficient one, and uses an auxiliary B witnessing both equalities.",
+      "reviewer": "site-review-oN1az8sqinGL3rQWFabYn8b3ckmuXVqMZXYW3iJQlng",
+      "scope": "COMMENTS item 1 is the parity conjecture. COMMENTS item 2 concerns residue classes modulo six for n > 1. Item 3 states where the first negative term occurs. The latter two have their own source coordinates.",
+      "source_statement": "The first COMMENTS item of OEIS A378258 states Hanna’s oddness equivalence. The entry name and FORMULA (1) specify the two equations that determine the series."
+    },
+    "dependencies": "The target uses Mathlib formal power series, substitution, integer casts and oddness. The separately cited TrureTuring result supplies the proof at its fixed revision.",
+    "domains": "A and B range over ℚ[[x]], the coefficient witness ranges over ℤ, the index ranges over the positive naturals, and the exponent ranges over all naturals.",
+    "nonvacuity": "The explicit existence conjunct supplies a series satisfying all source-system conditions. Integer representatives are required by equality to the actual rational coefficients.",
+    "preparer": "site-publication-cf6d11779d4f8d2d8cc1bc39f626f67a34bb3506",
+    "reviewer": "site-review-oN1az8sqinGL3rQWFabYn8b3ckmuXVqMZXYW3iJQlng",
+    "source_sha256": "e7a2adedf0b95d11a0c4a51379132205bd3bca2e632ac6df8dac7d16bd78fc84",
+    "target_digest": "85ebf2bbde2e4ebd1b282bff93a85953ecd9bc0512dd4b976183aaede2eac1dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A378258. First item in COMMENTS, “Conjecture: a(n) is odd iff n is a power of 2.” The entry name and FORMULA (1) give the equations. OFFSET and the first line of EXAMPLE give the starting degree and the coefficient of degree one.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna stated the parity conjecture in OEIS A378258. The fixed TrureTuring theorem HannaA378258SquareRootParity.result proves the equivalence at every positive index together with existence of the normalized series and integrality of its coefficients.",
+    "revision": "cf6d11779d4f8d2d8cc1bc39f626f67a34bb3506",
+    "sha256": "e7a2adedf0b95d11a0c4a51379132205bd3bca2e632ac6df8dac7d16bd78fc84"
+  },
+  "source_digest": "e7a2adedf0b95d11a0c4a51379132205bd3bca2e632ac6df8dac7d16bd78fc84",
+  "sources": {
+    "README.md": {
+      "sha256": "e7a2adedf0b95d11a0c4a51379132205bd3bca2e632ac6df8dac7d16bd78fc84"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- The normalized generating series equations in OEIS A378258, Formula (1). -/\ndef hannaA378258IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    ∃ B : PowerSeries ℚ, A = B + 5 * A ^ 2 ∧ PowerSeries.subst (A - A ^ 2) B = X\n\n/-- Existence, integrality, and Hanna's parity equivalence at every positive degree. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A, hannaA378258IsGF A) ∧\n    ∀ A, hannaA378258IsGF A → ∀ n : ℕ, 1 ≤ n →\n      ∃ m : ℤ, coeff n A = (m : ℚ) ∧ (Odd m ↔ ∃ k : ℕ, n = 2 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "85ebf2bbde2e4ebd1b282bff93a85953ecd9bc0512dd4b976183aaede2eac1dc"
+  },
+  "target_id": "proposition"
+}
