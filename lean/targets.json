@@ -24,6 +24,30 @@
           "value": "该猜想用下标是否为 $2$ 的幂，精确刻画由形式复合方程定义的级数在哪些次数具有奇数系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree-zero coefficient normalizes A and makes the inner series composable. The exponent zero gives the first index n = 1, whose coefficient is 1.",
+        "correspondence": {
+          "conclusion": "The target requires an admissible series to exist and an integer coefficient witness at every positive degree of every admissible series, with oddness equivalent to being at a power-of-two index.",
+          "correspondence": "The same composition order and ring operations occur in the frozen formulas and Lean. The index and exponent bounds translate to n : ℕ with 1 ≤ n and k : ℕ, and the integer witness represents the coefficient by a rational cast.",
+          "definitions": "The frozen text identifies a(n) as the coefficient of x to degree n. The Lean target models A and B as rational formal series and defines admissibility by their normalized generating-function equations.",
+          "hypotheses": "The sum starts at degree 1 and the example starts with x. The target imposes constant coefficient zero and degree-one coefficient one, and uses an auxiliary B witnessing both equalities.",
+          "reviewer": "site-review-oN1az8sqinGL3rQWFabYn8b3ckmuXVqMZXYW3iJQlng",
+          "scope": "COMMENTS item 1 is the parity conjecture. COMMENTS item 2 concerns residue classes modulo six for n > 1. Item 3 states where the first negative term occurs. The latter two have their own source coordinates.",
+          "source_statement": "The first COMMENTS item of OEIS A378258 states Hanna’s oddness equivalence. The entry name and FORMULA (1) specify the two equations that determine the series."
+        },
+        "dependencies": "The target uses Mathlib formal power series, substitution, integer casts and oddness. The separately cited TrureTuring result supplies the proof at its fixed revision.",
+        "domains": "A and B range over ℚ[[x]], the coefficient witness ranges over ℤ, the index ranges over the positive naturals, and the exponent ranges over all naturals.",
+        "evidence": {
+          "audit_sha256": "74203451a78bac10b7533e948bec9d598508ce586c110e62cc702a0c9120e443",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20c2e83f6ae21ec31ae5f2197dadd7fa4af260893e7c04465cf7b951437b0a76"
+        },
+        "nonvacuity": "The explicit existence conjunct supplies a series satisfying all source-system conditions. Integer representatives are required by equality to the actual rational coefficients.",
+        "preparer": "site-publication-cf6d11779d4f8d2d8cc1bc39f626f67a34bb3506",
+        "reviewer": "site-review-oN1az8sqinGL3rQWFabYn8b3ckmuXVqMZXYW3iJQlng",
+        "source_sha256": "e7a2adedf0b95d11a0c4a51379132205bd3bca2e632ac6df8dac7d16bd78fc84",
+        "target_digest": "85ebf2bbde2e4ebd1b282bff93a85953ecd9bc0512dd4b976183aaede2eac1dc"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "cf6d11779d4f8d2d8cc1bc39f626f67a34bb3506",
         "sha256": "e7a2adedf0b95d11a0c4a51379132205bd3bca2e632ac6df8dac7d16bd78fc84"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "85ebf2bbde2e4ebd1b282bff93a85953ecd9bc0512dd4b976183aaede2eac1dc"
     }
   }
